@@ -27,9 +27,6 @@ public class UserEntity {
     @OneToMany(mappedBy = "owner")
     private Set<ProjectEntity> ownedProjects;
 
-    @ManyToMany(mappedBy = "assignedUsers")
-    private Set<TaskEntity> assignedTasks;
-
     public UserEntity(String username, String password, String email) {
         this.username = username;
         this.password = password;
@@ -77,14 +74,6 @@ public class UserEntity {
 
     public void setOwnedProjects(Set<ProjectEntity> ownedProjects) {
         this.ownedProjects = ownedProjects;
-    }
-
-    public Set<TaskEntity> getAssignedTasks() {
-        return assignedTasks;
-    }
-
-    public void setAssignedTasks(Set<TaskEntity> assignedTasks) {
-        this.assignedTasks = assignedTasks;
     }
 
 }

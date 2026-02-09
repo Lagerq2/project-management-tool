@@ -1,10 +1,11 @@
 package se.jensen.elias.projectmanagementapp.task;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import se.jensen.elias.projectmanagementapp.task.dto.TaskRequestDTO;
+import se.jensen.elias.projectmanagementapp.task.dto.TaskResponseDTO;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/tasks")
@@ -16,8 +17,12 @@ public class TaskController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity createTask(@RequestBody TaskEntity task) {
-        taskService.createTask(task);
-        return ResponseEntity.ok().build();
+    public ResponseEntity createTask(@RequestBody TaskRequestDTO task) {
+        return ResponseEntity.ok().body( taskService.createTask(task));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<TaskResponseDTO>> getAllTasks() {
+        return ResponseEntity.ok().body(taskService.getAllTasks());
     }
 }
