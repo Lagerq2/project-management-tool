@@ -1,4 +1,7 @@
 package se.jensen.elias.projectmanagementapp.task.dto;
 
-public record TaskRequestDTO() {
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+public record TaskRequestDTO(String title, String description, Long projectId) {
 }

@@ -1,6 +1,7 @@
 package se.jensen.elias.projectmanagementapp.project;
 
 import org.springframework.stereotype.Service;
+import se.jensen.elias.projectmanagementapp.project.dto.ProjectRequestDTO;
 import se.jensen.elias.projectmanagementapp.project.dto.ProjectResponseDTO;
 import se.jensen.elias.projectmanagementapp.user.UserEntity;
 import se.jensen.elias.projectmanagementapp.user.UserRepository;
@@ -25,6 +26,10 @@ public class ProjectService {
                 .stream()
                 .map(projectMapper::mapToDto)
                 .toList();
+    }
+
+    public ProjectResponseDTO createProject(ProjectRequestDTO projectRequestDTO) {
+        return projectMapper.mapToDto(projectRepository.save(projectMapper.mapToModel(projectRequestDTO)));
     }
 
     public List<ProjectResponseDTO> getOwnedProjects(String username) {

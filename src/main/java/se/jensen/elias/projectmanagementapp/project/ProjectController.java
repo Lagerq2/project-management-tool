@@ -1,9 +1,9 @@
 package se.jensen.elias.projectmanagementapp.project;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import se.jensen.elias.projectmanagementapp.project.dto.ProjectRequestDTO;
 import se.jensen.elias.projectmanagementapp.project.dto.ProjectResponseDTO;
 
 import java.security.Principal;
@@ -22,6 +22,11 @@ public class ProjectController {
     @GetMapping("/all")
     public ResponseEntity<List<ProjectResponseDTO>> getAllProjects() {
         return ResponseEntity.ok(projectService.getAllProjects());
+    }
+
+    @PostMapping("/create")
+    public ResponseEntity<ProjectResponseDTO> createProject(@RequestBody ProjectRequestDTO projectRequestDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(projectService.createProject(projectRequestDTO));
     }
 
     @GetMapping("/owned")

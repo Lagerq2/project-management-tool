@@ -6,6 +6,8 @@ import se.jensen.elias.projectmanagementapp.task.TaskEntity;
 import se.jensen.elias.projectmanagementapp.user.UserEntity;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
 
 @Entity
 public class ProjectEntity {
@@ -26,9 +28,8 @@ public class ProjectEntity {
     @JoinColumn(name = "owner_id")
     private UserEntity owner;
 
-    @ManyToOne
-    @JoinColumn(name = "task_id")
-    private TaskEntity task;
+    @OneToMany(mappedBy = "project",  cascade = CascadeType.ALL,  orphanRemoval = true)
+    private Set<TaskEntity> task;
 
     @Column
     private LocalDateTime created_at;
@@ -36,11 +37,10 @@ public class ProjectEntity {
     public ProjectEntity() {
     }
 
-    public ProjectEntity(String title, String description, UserEntity owner, LocalDateTime created_at) {
+    public ProjectEntity(String title, String description, UserEntity owner) {
         this.title = title;
         this.description = description;
         this.owner = owner;
-        this.created_at = created_at;
     }
 
     public Long getId() {
@@ -81,14 +81,6 @@ public class ProjectEntity {
 
     public void setCreated_at(LocalDateTime created_at) {
         this.created_at = created_at;
-    }
-
-    public TaskEntity getTask() {
-        return task;
-    }
-
-    public void setTask(TaskEntity task) {
-        this.task = task;
     }
 
 }
